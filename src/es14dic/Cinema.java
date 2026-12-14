@@ -23,7 +23,19 @@ public class Cinema {
 				this.spettatori = spettatori;
 				ancora = false;
 				
+			} else if (spettatori > 300) {
+				
+				int spettatoriFuori = spettatori - 300;
+				
+				this.spettatori = 300;
+				
+				System.out.println("Capienza massima raggiunta!" );
+				System.out.println("Spettatori rimasti fuori: " + spettatoriFuori);
+				
+				ancora = false;
+				
 			} else {
+				
 				System.out.println("Numero di spettatori non valido");
 				System.out.println("Inserisci nuovamente il numero: ");
 				
@@ -52,11 +64,23 @@ public class Cinema {
 	public String getBigliettiCentro() {
 		return bigliettiCentro;
 	}
+	public void setBigliettiCentro(String bigliettiCentro) {
+		
+		this.bigliettiCentro = bigliettiCentro;
+	}
 	public String getBigliettiSinistra() {
 		return bigliettiSinistra;
 	}
+	public void setBigliettiSinistra(String bigliettiSinistra) {
+		
+		this.bigliettiSinistra = bigliettiSinistra;
+	}
 	public String getBigliettiDestra() {
 		return bigliettiDestra;
+	}
+	public void setBigliettiDestra(String bigliettiDestra) {
+		
+		this.bigliettiDestra = bigliettiDestra;
 	}
 	public void assegnaBiglietti(){
 		
@@ -66,22 +90,20 @@ public class Cinema {
 				
 				centro++;
 				
-				bigliettiCentro += i + " ";
+				setBigliettiCentro(getBigliettiCentro() + i + " ");
 			
 			} else if (i % 3 == 2) {
 				
 				sinistra++;
 				
-				bigliettiSinistra += i + " ";
+				setBigliettiSinistra(getBigliettiSinistra() + i + " ");
 				
 			} else {
 				
 				destra++;
 				
-				bigliettiDestra += i + " ";
+				setBigliettiDestra(getBigliettiDestra() + i + " ");
 			}
 		}
 	}
-	
-	
 }
